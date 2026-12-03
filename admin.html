@@ -1,16 +1,253 @@
-<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#092b62"><title>KPS ONE NETWORK Admin</title>
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KPS ONE NETWORK | Admin Dashboard</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f2f6fc;color:#17243b;font-family:Arial,sans-serif}header{background:#092b62;color:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center}.logo{background:#ffc928;color:#092b62;padding:10px;border-radius:10px;font-weight:bold;margin-right:8px}.wrap{max-width:1050px;margin:auto;padding:24px 5%}h1,h2{color:#092b62}h1{font-size:25px}.muted,.label,.small{color:#68778e;font-size:13px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}.card,.panel{background:white;padding:17px;border:1px solid #e1e9f4;border-radius:14px}.metric{font-size:25px;font-weight:bold;color:#092b62;margin:8px 0}.layout{display:grid;grid-template-columns:1fr 1fr;gap:14px}.service{padding:11px;border:1px solid #e4eaf3;border-radius:9px;margin:8px 0;display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px}input,select{width:100%;padding:11px;margin:6px 0 12px;border:1px solid #d6dfec;border-radius:8px;font-size:14px}.btn{border:0;border-radius:8px;background:#1556b5;color:white;padding:11px 15px;font-weight:bold}.gold{background:#ffc928;color:#17243b}.warn{margin-top:16px;background:#fff6d9;border:1px solid #f0d77e;padding:13px;border-radius:10px;font-size:12px;line-height:1.6}footer{text-align:center;padding:20px;color:#68778e;font-size:12px}@media(max-width:650px){.cards{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}}
-</style></head><body>
-<header><div><span class="logo">KPS</span><b>KPS ONE NETWORK</b><br><small>Admin Dashboard – Demo</small></div><a href="./index.html" style="color:white">Website देखें ↗</a></header>
-<main class="wrap"><h1>नमस्ते, Admin 👋</h1><p class="muted">आपके डिजिटल नेटवर्क का कंट्रोल पैनल</p>
-<div class="cards"><div class="card"><div class="label">कुल सेवाएं</div><div class="metric">6</div><div class="small">Service catalogue</div></div><div class="card"><div class="label">जोड़े गए लिंक</div><div class="metric" id="count">0</div><div class="small">इस डिवाइस पर सेव</div></div><div class="card"><div class="label">कुल क्लिक</div><div class="metric">—</div><div class="small">Analytics अभी नहीं जुड़ा</div></div><div class="card"><div class="label">ग्राहक आवेदन</div><div class="metric">—</div><div class="small">Backend अभी नहीं जुड़ा</div></div></div>
-<div class="layout"><section class="panel"><h2>सेवा सूची</h2><div class="service">💰 Personal Loan <b>Active</b></div><div class="service">💳 Credit Cards <b>Active</b></div><div class="service">🏦 Banking Services <b>Active</b></div><div class="service">🛍️ Online Shopping <b>Active</b></div><div class="service">📈 Financial Learning <b>Active</b></div><div class="service">🛡️ Insurance Information <b>Active</b></div></section>
-<section class="panel"><h2>नया Affiliate / Service Link जोड़ें</h2><label class="small">लिंक का नाम</label><input id="title" placeholder="जैसे Shopping Offer"><label class="small">वेबसाइट URL</label><input id="url" type="url" placeholder="https://example.com"><label class="small">Category</label><select id="cat"><option>Loan</option><option>Credit Card</option><option>Banking</option><option>Shopping</option><option>Learning</option><option>Insurance</option><option>Other</option></select><button class="btn gold" onclick="addLink()">+ लिंक सेव करें</button><p class="small">डेमो लिंक इसी ब्राउज़र/डिवाइस में सेव होंगे।</p></section></div>
-<section class="panel" style="margin-top:14px"><h2>आपके जोड़े गए लिंक</h2><div id="list" class="muted">अभी कोई लिंक नहीं जोड़ा गया है।</div></section>
-<div class="warn"><b>सुरक्षा:</b> यह शुरुआती demo है, सुरक्षित multi-user admin system नहीं। इसमें ग्राहक का नाम, मोबाइल, PAN, Aadhaar, बैंक विवरण, पासवर्ड या OTP न डालें। डेटा केवल इसी डिवाइस के ब्राउज़र में रहता है। असली ग्राहक प्रबंधन और लॉगिन के लिए सुरक्षित backend व authentication बनाना होगा।</div></main><footer>© KPS ONE NETWORK • Admin Demo</footer>
+:root{--navy:#102b59;--blue:#185abc;--gold:#ffc928;--bg:#f2f5fc;--white:#fff;--text:#182b49;--muted:#718096;--border:#e4e9f2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--text)}
+header{background:var(--navy);color:white;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{background:var(--gold);color:var(--navy);font-weight:bold;padding:12px;border-radius:12px;font-size:20px}
+header small{color:#d8e4ff}
+header a{color:white}
+.layout{display:flex;min-height:calc(100vh - 75px)}
+aside{width:230px;background:white;padding:15px;border-right:1px solid var(--border)}
+nav button{display:block;width:100%;text-align:left;border:0;background:white;padding:13px;border-radius:9px;margin:4px 0;color:var(--text);font-size:15px;cursor:pointer}
+nav button.active,nav button:hover{background:#eaf1ff;color:var(--blue);font-weight:bold}
+main{flex:1;padding:24px;min-width:0}
+h1{font-size:27px;margin:0 0 8px}
+h2{font-size:21px}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0}
+.card,.panel{background:white;border:1px solid var(--border);border-radius:16px;padding:19px;margin-bottom:17px}
+.card small{color:var(--muted)}
+.number{font-size:29px;font-weight:bold;color:var(--navy);margin-top:10px}
+.section{display:none}
+.section.active{display:block}
+button,.btn{cursor:pointer}
+.primary{background:var(--gold);color:#172b4d;border:0;padding:12px 17px;border-radius:9px;font-weight:bold}
+.blue{background:var(--blue);color:white;border:0;padding:10px 15px;border-radius:8px}
+.danger{background:#fee9e9;color:#b42318;border:0;padding:9px 12px;border-radius:8px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d9e0eb;border-radius:9px;margin:7px 0 14px;font-size:15px;background:white}
+label{font-size:14px;font-weight:bold}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+table{width:100%;border-collapse:collapse;min-width:550px}
+th,td{padding:12px;border-bottom:1px solid var(--border);text-align:left;font-size:14px}
+th{background:#f4f7fc}
+.tablewrap{overflow-x:auto}
+.tag{background:#e5f5eb;color:#16733c;padding:5px 9px;border-radius:20px;font-size:12px}
+.notice{background:#fff5d6;border:1px solid #f2d98b;padding:15px;border-radius:12px;line-height:1.7}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+footer{text-align:center;color:var(--muted);padding:25px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}aside{width:180px}main{padding:15px}}
+@media(max-width:600px){.layout{display:block}aside{width:100%;padding:8px;border:0}nav{display:flex;overflow-x:auto;gap:5px}nav button{white-space:nowrap;width:auto;font-size:13px;padding:10px}main{padding:13px}.grid{gap:9px}.card{padding:13px}.number{font-size:24px}.formgrid{grid-template-columns:1fr}h1{font-size:23px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">
+  <div class="logo">KPS</div>
+  <div><strong>KPS ONE NETWORK</strong><br><small>Professional Admin Control Panel</small></div>
+ </div>
+ <a href="index.html">Website देखें ↗</a>
+</header>
+
+<div class="layout">
+<aside>
+<nav>
+<button class="active" onclick="show('home',this)">🏠 Overview</button>
+<button onclick="show('services',this)">🛠 Services</button>
+<button onclick="show('links',this)">🔗 Affiliate Links</button>
+<button onclick="show('leads',this)">👥 Customer Leads</button>
+<button onclick="show('reports',this)">📊 Reports</button>
+<button onclick="show('settings',this)">⚙️ Settings</button>
+</nav>
+</aside>
+
+<main>
+<section id="home" class="section active">
+<h1>नमस्ते, Admin 👋</h1>
+<p class="muted">आपके KPS ONE NETWORK का Control Centre</p>
+<div class="grid">
+<div class="card"><small>कुल सेवाएं</small><div class="number" id="serviceCount">0</div></div>
+<div class="card"><small>Affiliate Links</small><div class="number" id="linkCount">0</div></div>
+<div class="card"><small>Customer Leads</small><div class="number" id="leadCount">0</div></div>
+<div class="card"><small>कुल क्लिक</small><div class="number" id="clickCount">0</div></div>
+</div>
+<div class="panel">
+<h2>आपका Business Dashboard</h2>
+<p>यहाँ से अपनी डिजिटल सेवाओं, एफिलिएट लिंक और ग्राहक पूछताछ का प्रबंधन करें।</p>
+<div class="actions">
+<button class="primary" onclick="show('services')">+ सेवा जोड़ें</button>
+<button class="blue" onclick="show('links')">+ Affiliate Link जोड़ें</button>
+</div>
+</div>
+<div class="notice"><b>महत्वपूर्ण सुरक्षा सूचना:</b> यह अभी Browser आधारित Demo Dashboard है। इसमें ग्राहक का वास्तविक संवेदनशील डेटा, PAN, Aadhaar, बैंक विवरण या OTP सेव न करें। सुरक्षित Admin Login और Cloud Database अभी जोड़े जाने बाकी हैं।</div>
+</section>
+
+<section id="services" class="section">
+<h1>Services Management</h1>
+<p class="muted">अपनी वेबसाइट की सेवाएं जोड़ें और प्रबंधित करें।</p>
+<div class="panel">
+<h2>नई सेवा जोड़ें</h2>
+<label>सेवा का नाम</label><input id="sname" placeholder="जैसे Personal Loan">
+<label>विवरण</label><textarea id="sdesc" placeholder="सेवा की जानकारी"></textarea>
+<label>Category</label>
+<select id="scat"><option>Loan</option><option>Credit Card</option><option>Banking</option><option>Shopping</option><option>Insurance</option><option>Other</option></select>
+<button class="primary" onclick="addService()">+ सेवा सेव करें</button>
+</div>
+<div class="panel"><h2>आपकी सेवाएं</h2><div id="serviceList"></div></div>
+</section>
+
+<section id="links" class="section">
+<h1>Affiliate Link Management</h1>
+<p class="muted">अपने अधिकृत Affiliate और Partner Links जोड़ें।</p>
+<div class="panel">
+<h2>नया लिंक जोड़ें</h2>
+<label>लिंक का नाम</label><input id="lname" placeholder="जैसे Bank Personal Loan">
+<label>Website / Affiliate URL</label><input id="lurl" type="url" placeholder="https://example.com">
+<label>Category</label>
+<select id="lcat"><option>Loan</option><option>Credit Card</option><option>Banking</option><option>Shopping</option><option>Insurance</option><option>Other</option></select>
+<button class="primary" onclick="addLink()">+ Affiliate Link सेव करें</button>
+</div>
+<div class="panel"><h2>आपके Affiliate Links</h2><div id="linkList"></div></div>
+</section>
+
+<section id="leads" class="section">
+<h1>Customer Leads</h1>
+<p class="muted">ग्राहकों की सामान्य पूछताछ का Demo रिकॉर्ड।</p>
+<div class="panel">
+<h2>नई पूछताछ जोड़ें</h2>
+<label>ग्राहक का नाम</label><input id="cname" placeholder="नाम">
+<label>संपर्क विवरण (वैकल्पिक)</label><input id="ccontact" placeholder="ईमेल या फोन">
+<label>पूछताछ की सेवा</label><input id="cservice" placeholder="जैसे Loan">
+<label>स्थिति</label><select id="cstatus"><option>New</option><option>Contacted</option><option>Follow-up</option><option>Completed</option></select>
+<button class="primary" onclick="addLead()">+ Lead सेव करें</button>
+</div>
+<div class="panel"><h2>Customer Records</h2><div id="leadList"></div></div>
+<div class="notice">यह Demo है। वास्तविक ग्राहक जानकारी रखने से पहले सुरक्षित Backend, सहमति और डेटा सुरक्षा व्यवस्था बनाएं।</div>
+</section>
+
+<section id="reports" class="section">
+<h1>Reports & Analytics</h1>
+<div class="grid">
+<div class="card"><small>सेवाएं</small><div class="number" id="rServices">0</div></div>
+<div class="card"><small>लिंक</small><div class="number" id="rLinks">0</div></div>
+<div class="card"><small>Leads</small><div class="number" id="rLeads">0</div></div>
+<div class="card"><small>क्लिक</small><div class="number" id="rClicks">0</div></div>
+</div>
+<div class="panel">
+<h2>डेटा Export करें</h2>
+<p>अपने सेव किए गए Demo रिकॉर्ड की CSV रिपोर्ट डाउनलोड करें।</p>
+<div class="actions">
+<button class="blue" onclick="exportData('services')">Services CSV</button>
+<button class="blue" onclick="exportData('links')">Links CSV</button>
+<button class="blue" onclick="exportData('leads')">Leads CSV</button>
+</div>
+</div>
+</section>
+
+<section id="settings" class="section">
+<h1>Website Settings</h1>
+<div class="panel">
+<h2>Business Information</h2>
+<label>Business Name</label><input id="businessName" value="KPS ONE NETWORK">
+<label>Website Tagline</label><input id="tagline" value="One Network. Many Possibilities.">
+<label>Contact Email</label><input id="email" placeholder="आपका Business Email">
+<label>Website URL</label><input id="siteurl" value="https://kpsonenetwork.github.io/kps-one-network/">
+<button class="primary" onclick="saveSettings()">Settings सेव करें</button>
+</div>
+<div class="panel">
+<h2>Data Management</h2>
+<button class="blue" onclick="backup()">पूरा Backup डाउनलोड करें</button>
+<button class="danger" onclick="clearData()">सभी Demo डेटा हटाएं</button>
+</div>
+</section>
+
+<footer>© 2026 KPS ONE NETWORK • Admin Dashboard</footer>
+</main>
+</div>
+
 <script>
-function read(){try{return JSON.parse(localStorage.getItem('kps_links')||'[]')}catch(e){return []}}
-function draw(){let a=read();document.getElementById('count').textContent=a.length;let box=document.getElementById('list');box.innerHTML='';if(!a.length){box.textContent='अभी कोई लिंक नहीं जोड़ा गया है।';return}a.forEach((x,i)=>{let d=document.createElement('div');d.className='service';let s=document.createElement('span');s.textContent=x.title+' • '+x.cat;let l=document.createElement('a');l.href=x.url;l.target='_blank';l.rel='noopener';l.textContent='खोलें ↗';let b=document.createElement('button');b.className='btn';b.textContent='हटाएं';b.onclick=()=>{let z=read();z.splice(i,1);localStorage.setItem('kps_links',JSON.stringify(z));draw()};d.append(s,l,b);box.append(d)})}
-function addLink(){let title=document.getElementById('title').value.trim(),url=document.getElementById('url').value.trim(),cat=document.getElementById('cat').value;if(!title||!url){alert('लिंक का नाम और URL भरें');return}try{let u=new URL(url);if(!['http:','https:'].includes(u.protocol))throw 0}catch(e){alert('सही http/https URL डालें');return}let a=read();a.push({title,url,cat});localStorage.setItem('kps_links',JSON.stringify(a));document.getElementById('title').value='';document.getElementById('url').value='';draw()}draw();
-</script></body></html>
+const getData=(key)=>JSON.parse(localStorage.getItem('kps_'+key)||'[]');
+const putData=(key,data)=>localStorage.setItem('kps_'+key,JSON.stringify(data));
+let services=getData('services'),links=getData('links'),leads=getData('leads');
+let clicks=Number(localStorage.getItem('kps_clicks')||0);
+
+function show(id,btn){
+ document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ render();
+}
+function addService(){
+ let name=sname.value.trim();if(!name)return alert('सेवा का नाम लिखें');
+ services.push({name,desc:sdesc.value,category:scat.value});
+ putData('services',services);sname.value='';sdesc.value='';render();
+}
+function addLink(){
+ let name=lname.value.trim(),url=lurl.value.trim();
+ if(!name||!url)return alert('नाम और URL दोनों भरें');
+ try{let u=new URL(url);if(!['http:','https:'].includes(u.protocol))throw 0}catch(e){return alert('सही Website URL डालें')}
+ links.push({name,url,category:lcat.value});putData('links',links);
+ lname.value='';lurl.value='';render();
+}
+function addLead(){
+ let name=cname.value.trim();if(!name)return alert('ग्राहक का नाम लिखें');
+ leads.push({name,contact:ccontact.value,service:cservice.value,status:cstatus.value,date:new Date().toLocaleDateString('en-IN')});
+ putData('leads',leads);cname.value='';ccontact.value='';cservice.value='';render();
+}
+function removeItem(type,index){
+ if(!confirm('क्या आप इसे हटाना चाहते हैं?'))return;
+ if(type==='services'){services.splice(index,1);putData('services',services)}
+ if(type==='links'){links.splice(index,1);putData('links',links)}
+ if(type==='leads'){leads.splice(index,1);putData('leads',leads)}
+ render();
+}
+function table(data,type){
+ if(!data.length)return '<p class="muted">अभी कोई रिकॉर्ड नहीं है।</p>';
+ let rows=data.map((x,i)=>`<tr><td>${escapeHTML(x.name)}</td><td>${escapeHTML(x.category||x.service||'')}</td><td>${escapeHTML(x.status||x.desc||x.contact||'')}</td><td><button class="danger" onclick="removeItem('${type}',${i})">हटाएं</button></td></tr>`).join('');
+ return `<div class="tablewrap"><table><tr><th>नाम</th><th>Category / सेवा</th><th>विवरण</th><th>Action</th></tr>${rows}</table></div>`;
+}
+function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function render(){
+ document.getElementById('serviceCount').textContent=services.length;
+ document.getElementById('linkCount').textContent=links.length;
+ document.getElementById('leadCount').textContent=leads.length;
+ document.getElementById('clickCount').textContent=clicks;
+ document.getElementById('rServices').textContent=services.length;
+ document.getElementById('rLinks').textContent=links.length;
+ document.getElementById('rLeads').textContent=leads.length;
+ document.getElementById('rClicks').textContent=clicks;
+ document.getElementById('serviceList').innerHTML=table(services,'services');
+ document.getElementById('leadList').innerHTML=table(leads,'leads');
+ document.getElementById('linkList').innerHTML=links.length?`<div class="tablewrap"><table><tr><th>नाम</th><th>Category</th><th>URL</th><th>Action</th></tr>${links.map((x,i)=>`<tr><td>${escapeHTML(x.name)}</td><td>${escapeHTML(x.category)}</td><td><a href="${escapeHTML(x.url)}" target="_blank" rel="noopener">खोलें ↗</a></td><td><button class="danger" onclick="removeItem('links',${i})">हटाएं</button></td></tr>`).join('')}</table></div>`:'<p class="muted">अभी कोई लिंक नहीं है।</p>';
+}
+function exportData(type){
+ let data=type==='services'?services:type==='links'?links:leads;
+ let keys=[...new Set(data.flatMap(x=>Object.keys(x)))];
+ let csv=[keys.join(','),...data.map(x=>keys.map(k=>'"'+String(x[k]??'').replace(/"/g,'""')+'"').join(','))].join('\n');
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='KPS_'+type+'.csv';a.click();URL.revokeObjectURL(a.href);
+}
+function saveSettings(){
+ ['businessName','tagline','email','siteurl'].forEach(id=>localStorage.setItem('kps_setting_'+id,document.getElementById(id).value));
+ alert('Settings इस ब्राउज़र में सेव हो गई हैं।');
+}
+function backup(){
+ let data={services,links,leads,settings:{businessName:localStorage.getItem('kps_setting_businessName'),tagline:localStorage.getItem('kps_setting_tagline'),email:localStorage.getItem('kps_setting_email'),siteurl:localStorage.getItem('kps_setting_siteurl')}};
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='KPS_ONE_NETWORK_Backup.json';a.click();URL.revokeObjectURL(a.href);
+}
+function clearData(){
+ if(!confirm('सभी Demo रिकॉर्ड इसी ब्राउज़र से हट जाएंगे। क्या जारी रखें?'))return;
+ ['services','links','leads'].forEach(k=>localStorage.removeItem('kps_'+k));
+ services=[];links=[];leads=[];render();
+}
+render();
+</script>
+</body>
+  </html>
